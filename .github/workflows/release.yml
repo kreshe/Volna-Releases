@@ -1,0 +1,27 @@
+name: Проверка и загрузка сборок Волны
+on:
+  push:
+    branches: [release-assets]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Проверить файлы и прикрепить к черновику updates-1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum --check <<'HASHES'
+          5617664cfdac1f2cac4c9f061f3cb08a004fbc13facaa9df0593db0c75edb4e7  Volna.exe
+          6524854c73ab9cbaf390f09d98acb3e0899291f230b7da3ed6b4ef95aa1bfc9e  android.txt
+          6bb08257ee29af2595d4b0f38a18a87308dafd7507617f64f1d67b58c318ac5e  windows.txt
+          9eaa354ff8b403e2ab561717cec9b000fdb97a1c1d8cb51c4dad5034ab1ea584  Volna-1.16.apk
+          631b43094c726cbd3e2d7298860feb5bdf4ae916c0ab87fc272648f9660a1b52  Volna-Windows-1.12-update.zip
+          HASHES
+          test "$(gh release view updates-1 --json isDraft --jq .isDraft)" = true
+          gh release upload updates-1 Volna.exe android.txt windows.txt Volna-1.16.apk Volna-Windows-1.12-update.zip
