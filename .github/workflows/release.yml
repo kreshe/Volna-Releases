@@ -11,17 +11,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Проверить файлы и прикрепить к черновику updates-3
+      - name: Проверить файлы и прикрепить к черновику updates-4
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           sha256sum --check <<'HASHES'
-          726b4e5672a633d98fe40c05ffb1c330cdf3858b3d7ae28eef56780c1bf3b45b  Volna.exe
-          eea6a7a3776fbf7a5d32e6cbba35c06aca772a57236b693090d5f875d76d0c66  android.txt
-          7d82d54ef0acf8a6700902acf68965734ee51c8001bba6f4387a44e7d26b3a05  windows.txt
-          24fe9606a6363ece7bc4084fbe23f10e439b03e30916d32841ac1461709efb80  Volna-1.18.apk
-          bc1a4acdaa30053807409d70061b2af083f74800118daf39ce1f242bf8691ae0  Volna-Windows-1.14-update.zip
+          5334e13d32ea3c6ea9ac2f339ad5d07d63a61bbff04f72b484e9a547645c84f1  Volna.exe
+          a595940291b1205a20ee88ffb9b8ba513f00fbc5c635429eabf78352f2624e83  android.txt
+          8c1a1b7ef352e737ab0c5e30a5a46a775fee14c8c80c55465277f6445ca64095  windows.txt
+          0c01d4116ac286b71b248d1153d3b17df97ce167f2e1e27fa474b1fb7ca9b1c4  Volna-1.19.apk
+          cc8fee559cc06c0cf6bf84a1743889cbe3c0603a0ea280904977d06253d5986e  Volna-Windows-1.16-update.zip
           HASHES
-          test "$(gh release view updates-3 --json isDraft --jq .isDraft)" = true
-          gh release upload updates-3 Volna.exe android.txt windows.txt Volna-1.18.apk Volna-Windows-1.14-update.zip
+          test "$(gh release view updates-4 --json isDraft --jq .isDraft)" = true
+          gh release upload updates-4 Volna.exe android.txt windows.txt Volna-1.19.apk Volna-Windows-1.16-update.zip
