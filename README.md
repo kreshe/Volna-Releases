@@ -4,6 +4,15 @@
 
 [Скачать последний выпуск](https://github.com/kreshe/Volna-Releases/releases/latest) · [Все версии](https://github.com/kreshe/Volna-Releases/releases) · [Сообщить о проблеме](https://github.com/kreshe/Volna-Releases/issues)
 
+## Android 1.19 и Windows 1.16
+
+- [Скачать Android 1.19 (APK)](https://github.com/kreshe/Volna-Releases/releases/download/updates-4/Volna-1.19.apk)
+- [Скачать обновление Windows 1.16 x64 (ZIP)](https://github.com/kreshe/Volna-Releases/releases/download/updates-4/Volna-Windows-1.16-update.zip) для уже установленной Волны
+
+Номер установленной версии виден под именем помощника на главном экране. На Android он также указан в разделе **Возможности**.
+
+На Windows динамический остров плавно появляется и исчезает. При распознавании речи слова обновляются без повторной анимации. Из острова убраны индикатор громкости и нижняя полоска.
+
 ## Установка и обновление
 
 | Платформа | Как установить |
