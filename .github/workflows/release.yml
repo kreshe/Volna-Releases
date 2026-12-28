@@ -7,21 +7,33 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Проверить файлы и прикрепить к черновику updates-4
+      - name: Собрать полный ZIP с моделью Qwen
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 --fail --location --silent --show-error --max-time 540 -o model.gguf https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+          echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  model.gguf' | sha256sum -c -
+          cat archive.part0 archive.part1 archive.part2 > Volna-Windows-1.18-AI-x64.zip
+          python3 - <<'PY'
+          import zlib,shutil
+          with open('Volna-Windows-1.18-AI-x64.zip','ab') as out, open('model.gguf','rb') as model, open('archive.end','rb') as end:
+              encoder=zlib.compressobj(2,zlib.DEFLATED,-15)
+              while data:=model.read(1048576):
+                  out.write(encoder.compress(data))
+              out.write(encoder.flush())
+              shutil.copyfileobj(end,out)
+          PY
+      - name: Проверить шесть файлов и прикрепить к черновику updates-5
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          sha256sum --check <<'HASHES'
-          5334e13d32ea3c6ea9ac2f339ad5d07d63a61bbff04f72b484e9a547645c84f1  Volna.exe
-          a595940291b1205a20ee88ffb9b8ba513f00fbc5c635429eabf78352f2624e83  android.txt
-          8c1a1b7ef352e737ab0c5e30a5a46a775fee14c8c80c55465277f6445ca64095  windows.txt
-          0c01d4116ac286b71b248d1153d3b17df97ce167f2e1e27fa474b1fb7ca9b1c4  Volna-1.19.apk
-          cc8fee559cc06c0cf6bf84a1743889cbe3c0603a0ea280904977d06253d5986e  Volna-Windows-1.16-update.zip
-          HASHES
-          test "$(gh release view updates-4 --json isDraft --jq .isDraft)" = true
-          gh release upload updates-4 Volna.exe android.txt windows.txt Volna-1.19.apk Volna-Windows-1.16-update.zip
+          echo 'b1df5566b25035c0ee5cff2f574d79ed0f638b2e7dea909c31b880f5e6b20112  SHA256SUMS.txt' | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          test "$(gh api repos/kreshe/Volna-Releases/releases/500182096 --jq '.draft and .tag_name=="updates-5"')" = true
+          gh release upload updates-5 Volna.exe android.txt windows.txt Volna-1.21.apk Volna-Windows-1.18-AI-x64.zip SHA256SUMS.txt
