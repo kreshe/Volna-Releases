@@ -4,13 +4,20 @@
 
 [Скачать последний выпуск](https://github.com/kreshe/Volna-Releases/releases/latest) · [Все версии](https://github.com/kreshe/Volna-Releases/releases) · [Сообщить о проблеме](https://github.com/kreshe/Volna-Releases/issues)
 
-## Android 1.21 и Windows 1.18
+## Android 1.22 и Windows 1.20
 
-- [Скачать Android 1.21 (APK, 73 МБ)](https://github.com/kreshe/Volna-Releases/releases/download/updates-5/Volna-1.21.apk)
-- [Скачать Windows 1.18 x64 со встроенным ИИ (ZIP, 617 МБ)](https://github.com/kreshe/Volna-Releases/releases/download/updates-5/Volna-Windows-1.18-AI-x64.zip)
-- [Контрольные суммы SHA-256](https://github.com/kreshe/Volna-Releases/releases/download/updates-5/SHA256SUMS.txt)
+- [Скачать Android 1.22 (APK, 73 МБ)](https://github.com/kreshe/Volna-Releases/releases/download/updates-6/Volna-1.22.apk)
+- [Скачать Windows 1.20 x64 со встроенным ИИ (ZIP, 619 МБ)](https://github.com/kreshe/Volna-Releases/releases/download/updates-6/Volna-Windows-1.20-AI-x64.zip)
+- [Обновить Волну для Windows до 1.20 без повторной загрузки модели (ZIP, 15 МБ)](https://github.com/kreshe/Volna-Releases/releases/download/updates-6/Volna-Windows-1.20-update.zip)
+- [Контрольные суммы SHA-256](https://github.com/kreshe/Volna-Releases/releases/download/updates-6/SHA256SUMS.txt)
 
-**Для перехода на встроенный ИИ используйте полный ZIP**, даже если Волна уже установлена. Обновление одного Volna.exe сохраняет прежние папки и не добавляет модель.
+Если рядом с Volna.exe уже есть папка ai с моделью, завершите Волну через трей и распакуйте небольшой архив обновления в папку приложения. Для первой установки или перехода с версии без модели скачайте полный ZIP.
+
+## Подсказки для команд
+
+Разрешите запросы к ИИ и скажите «Волна, подбери команду хочу тишины». Проверьте предложение и при необходимости измените действие. Можно выполнить его один раз или нажать «Запомнить». Сохранённая фраза появится в сценариях и будет работать без обращения к модели.
+
+Подсказки доступны для музыки и громкости. Можно выбрать фразу из истории. Автоматический разбор незнакомых фраз включается отдельно. При включении этой настройки на телефоне текст непонятной фразы может передаваться связанному ПК с Волной 1.20. Оставьте Волну на Android открытой.
 
 ## Как включить ИИ
 
