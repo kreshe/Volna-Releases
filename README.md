@@ -4,12 +4,12 @@
 
 [Скачать последний выпуск](https://github.com/kreshe/Volna-Releases/releases/latest) · [Все версии](https://github.com/kreshe/Volna-Releases/releases) · [Сообщить о проблеме](https://github.com/kreshe/Volna-Releases/issues)
 
-## Android 1.24 и Windows 1.23
+## Android 1.25 и Windows 1.24
 
-- [Скачать Android 1.24 (APK)](https://github.com/kreshe/Volna-Releases/releases/download/updates-8/Volna-1.24.apk)
-- [Скачать Windows 1.23 x64 со встроенным ИИ (ZIP)](https://github.com/kreshe/Volna-Releases/releases/download/updates-8/Volna-Windows-1.23-AI-x64.zip)
-- [Обновить Волну для Windows до 1.23 без повторной загрузки модели (ZIP)](https://github.com/kreshe/Volna-Releases/releases/download/updates-8/Volna-Windows-1.23-update.zip)
-- [Контрольные суммы SHA-256](https://github.com/kreshe/Volna-Releases/releases/download/updates-8/SHA256SUMS.txt)
+- [Скачать Android 1.25 (APK)](https://github.com/kreshe/Volna-Releases/releases/download/updates-9/Volna-1.25.apk)
+- [Скачать Windows 1.24 x64 со встроенным ИИ (ZIP)](https://github.com/kreshe/Volna-Releases/releases/download/updates-9/Volna-Windows-1.24-AI-x64.zip)
+- [Обновить Волну для Windows до 1.24 без повторной загрузки модели (ZIP)](https://github.com/kreshe/Volna-Releases/releases/download/updates-9/Volna-Windows-1.24-update.zip)
+- [Контрольные суммы SHA-256](https://github.com/kreshe/Volna-Releases/releases/download/updates-9/SHA256SUMS.txt)
 
 Если рядом с Volna.exe уже есть папка ai с моделью, завершите Волну через трей и распакуйте архив обновления в папку приложения. Для первой установки скачайте полный ZIP со встроенным ИИ.
 
@@ -17,11 +17,11 @@
 
 ## Что нового
 
-- В режиме без рук можно сказать «Следующий трек», «Предыдущий трек», «Переключи трек» или «Верни трек» без имени помощника. В английском режиме работают «Next song» и «Previous track».
-- Для команды через гарнитуру скажите «Волна» или «Привет, Волна», дождитесь сигнала или вибрации и произнесите команду. В ожидании Волна предпочитает встроенный микрофон. Если доступна только гарнитура, система может использовать её и в ожидании.
-- В Windows Волна ищет активный аудиосеанс на всех устройствах вывода и проверяет громкость после изменения. Когда микшер уже на 100 %, Волна пробует увеличить громкость в Яндекс Музыке, если плеер предоставляет доступ к регулятору.
+В режиме без рук скажите **«Дальше»** для следующего трека или **«Назад»** для предыдущего. **«Пауза»** и **«Стоп»** приостанавливают музыку. Микрофон остаётся включённым.
 
-Команды проверены на тестовых записях. Переключение физических микрофонов и громкость в Яндекс Музыке требуют проверки на реальных устройствах.
+Произносите команды отдельно, без имени помощника. В английском режиме работают «Next», «Previous», «Pause» и «Stop». Для запуска приложений и изменения громкости по-прежнему нужно обратиться к помощнику.
+
+Короткие команды проверены на синтетических записях. Распознавание зависит от микрофона и окружающего шума.
 
 ## Подсказки для команд
 
