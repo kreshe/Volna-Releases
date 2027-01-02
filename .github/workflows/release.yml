@@ -16,14 +16,14 @@ jobs:
         run: |
           set -eu
           curl -fsSL --max-time 540 --retry 3 -o Volna-Windows-1.18-AI-x64.zip https://github.com/kreshe/Volna-Releases/releases/download/updates-5/Volna-Windows-1.18-AI-x64.zip
-          cat apk.part00 apk.part01 apk.part02 >Volna-1.24.apk
-          python3 pack8.py
-      - name: Проверить семь файлов и загрузить в черновик updates-8
+          cat apk.part00 apk.part01 apk.part02 >Volna-1.25.apk
+          python3 pack9.py
+      - name: Проверить семь файлов и загрузить в черновик updates-9
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo '4cf95f547c41d5935add35d465ae5bc3e59e0bead45a087de1aeddf48734cf3e  SHA256SUMS.txt' | sha256sum -c -
+          echo 'c3c0d8b8adb33329112bba95eb707c23ecd66e7baaafe0d943880c6681222c99  SHA256SUMS.txt' | sha256sum -c -
           sha256sum -c SHA256SUMS.txt
-          test "$(gh api repos/kreshe/Volna-Releases/releases/507074877 --jq '.draft and (.assets | length)==0 and .tag_name=="updates-8"')" = true
-          gh release upload updates-8 Volna.exe android.txt windows.txt Volna-1.24.apk Volna-Windows-1.23-AI-x64.zip Volna-Windows-1.23-update.zip SHA256SUMS.txt
+          test "$(gh api repos/kreshe/Volna-Releases/releases/507086371 --jq '.draft and (.assets | length)==0 and .tag_name=="updates-9"')" = true
+          gh release upload updates-9 Volna.exe android.txt windows.txt Volna-1.25.apk Volna-Windows-1.24-AI-x64.zip Volna-Windows-1.24-update.zip SHA256SUMS.txt
